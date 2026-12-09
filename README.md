@@ -1,6 +1,6 @@
-# mgu-store
+# 7hymaDrive
 
-An app store for BMW iDrive 7 and iDrive 8 head units (MGU). Browse,
+**7hymaDrive** is a customised app store for BMW iDrive 7 and iDrive 8 head units (MGU). Browse,
 install, update and remove apps on the car's screen, from GitHub
 repositories, web addresses or a USB stick.
 
