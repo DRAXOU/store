@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.9.53
+
+- Brand the Store as 7hymaDrive with a dark interface and red accent colour.
+- Show 7hymaDrive in the head-unit tile and Store title.
+
 ## 0.9.52
 
 - iDrive 8: on the screens the Store shows without the renderer, every row shows its whole state after its name (`Apps · 1 update`), in lists too.
