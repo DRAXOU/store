@@ -1,11 +1,11 @@
 'use strict';
 /**
- * Colour scheme for kit-drawn screens (M Tricolour).
+ * Colour scheme for 7hymaDrive: dark BMW-inspired surfaces with a red highlight.
  */
 const THEMES = {
     m_tricolour: {
-        bg: '#04060a', panelTop: '#141a24', panelBottom: '#0a0d13', panelEdge: '#242c39',
-        track: '#1b212b', text: '#f4f7fb', dim: '#8a95a6', accent: '#f4f7fb',
+        bg: '#050608', panelTop: '#15171c', panelBottom: '#090a0d', panelEdge: '#343943',
+        track: '#20242b', text: '#f7f7f8', dim: '#9aa1ad', accent: '#e31b3b',
     },
 };
 
