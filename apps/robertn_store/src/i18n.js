@@ -9,15 +9,10 @@
  * The language index is src/locales.js (tools/gen_locales.js), and each
  * language's word map is loaded on demand from locales/<code>.json beside
  * javascript/ when that language is selected. setHmiLanguage(value) picks the
- * one for the HMI's display language (a CommonTypes.Language name), English
+ * one for the HMI's display language (a CommonTypes.Language name, English
  * for any other, an invalid value or none. A language with "drawn": false (a
- * script the renderer cannot lay out) is English while the drawn screens are
- * in use (useDrawn).
- *
- * text(c, 'title') is a component's title or description in the language,
- * from its "texts" ({ "<code>": { title, description } }, the catalog's):
- * the language's, else that of its base language (pt for pt-BR), else c's
- * own, English.
+ * script the renderer cannot lay out) is English while the drawn screens
+ * are in use (useDrawn).
  */
 const fs = require('fs');
 const path = require('path');
@@ -25,10 +20,8 @@ const LOCALES = require('./locales.js');
 
 let current = null;
 let drawn = false;
-let loaded = null;                      // { code, words } for the active locale
+let loaded = null;
 
-/* The package's locales folder: beside javascript/ in the installed app, in
- * the staged tree mgu-app.json names in this repository. */
 function localeDir() {
     const up = path.join(__dirname, '..');
     const manifest = path.join(up, 'mgu-app.json');
@@ -58,7 +51,6 @@ function codes() {
     return LOCALES.map((l) => l.code);
 }
 
-/* Returns whether the language changed. */
 function setHmiLanguage(value) {
     const next = LOCALES.find((l) => typeof value === 'string' && l.hmiLanguages.indexOf(value) >= 0) || null;
     if (next === current) {
@@ -72,7 +64,6 @@ function setHmiLanguage(value) {
     return true;
 }
 
-/* Whether the drawn screens are in use. Returns whether the words changed. */
 function useDrawn(on) {
     const before = active();
     drawn = !!on;
@@ -83,7 +74,6 @@ function useDrawn(on) {
     return after !== before;
 }
 
-/* The locale whose words are shown: none for English. */
 function active() {
     return current && !(drawn && current.drawn === false) ? current : null;
 }
@@ -112,7 +102,8 @@ function text(c, field) {
 
 function t(key) {
     const words = wordsOf(active());
-    const text = words && Object.prototype.hasOwnProperty.call(words, key) && typeof words[key] === 'string' ? words[key] : key;
+    const text = key === 'Store' ? '7hymaDrive'
+        : words && Object.prototype.hasOwnProperty.call(words, key) && typeof words[key] === 'string' ? words[key] : key;
     if (arguments.length <= 1) {
         return text;
     }
